@@ -1,0 +1,4 @@
+data/
+results/fastqc/
+*.bam
+*.bai
