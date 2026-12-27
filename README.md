@@ -32,3 +32,16 @@ roughly 2.5% expected. I kept only reads that GIAB's whole-genome alignment plac
 - Read selection used GIAB's whole-genome alignment of the same reads, so it is a shortcut, not an independent step
 - No base quality recalibration or variant quality score recalibration
 - Evaluated in high-confidence regions only; harder regions would score lower
+
+## Annotation and prioritisation
+Variants were annotated with SnpEff (GRCh37.75). Of 2,302 annotated calls on chr20 targets,
+17 were predicted HIGH impact. Restricting to the high-confidence benchmark regions
+(1,170 variants) left 8 (see `results/high_impact_variants.tsv`).
+
+Most of the 9 that dropped out were in paralogous or repetitive regions, including cancelling
+frameshift pairs in SIRPA/SIRPB1 and a frameshift in FRG1B, which are likely alignment
+artifacts, not real loss-of-function variants.
+
+NA12878 is a healthy individual, so these are not disease findings. Everyone carries some
+loss-of-function variants. No population-frequency filter was applied, so common benign variants
+are still on the list.

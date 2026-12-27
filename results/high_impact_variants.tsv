@@ -1,0 +1,9 @@
+pos	ref	alt	effect	gene
+126155	GCAAA	G	frameshift_variant	DEFB126
+126310	ACC	A	frameshift_variant	DEFB126
+20033367	C	G	splice_acceptor_variant&intron_variant	CRNKL1
+21186161	A	AG	splice_acceptor_variant&splice_donor_variant&intron_variant	PLK1S1
+25281333	G	A	splice_donor_variant&intron_variant	ABHD12
+34214723	T	C	splice_acceptor_variant&intron_variant	CPNE1
+35807790	G	GCTTATAGACAGGGCCCCGCGGCCGGCACT	frameshift_variant&stop_gained	MROH8
+60791620	GC	G	frameshift_variant	HRH3
