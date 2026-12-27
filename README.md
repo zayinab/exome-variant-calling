@@ -45,3 +45,9 @@ artifacts, not real loss-of-function variants.
 NA12878 is a healthy individual, so these are not disease findings. Everyone carries some
 loss-of-function variants. No population-frequency filter was applied, so common benign variants
 are still on the list.
+
+### Checking the shortlist against the truth set
+Of the 8 HIGH-impact variants in the confident regions, 7 matched GIAB truth calls and 1
+(an HRH3 deletion in what is probably a GC-rich region) was a false positive. This confirms the
+variants are real, not that they are damaging; healthy people carry loss-of-function variants.
+The sample is small, so 7 of 8 is a rough indication, not a measured precision.
