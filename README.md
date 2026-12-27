@@ -1,4 +1,34 @@
-# Exome variant calling: NA12878 chr20 (hg19)
+# Exome variant calling and benchmarking: NA12878, chr20 (hg19)
 
-Pipeline: fastp, BWA-MEM, GATK MarkDuplicates and HaplotypeCaller, benchmarked against GIAB v4.2.1.
-Status: in progress
+## Question
+How accurately can a standard pipeline (fastp, BWA-MEM, GATK) call germline variants
+from a public exome, when scored against the Genome in a Bottle truth set?
+
+## Data
+- NA12878 (HG001) exome, Garvan HiSeq, library NIST7035 lane 1 (GIAB)
+- Reference: hg19 chr20. Targets: Nextera Rapid Capture Expanded Exome
+- Truth set: GIAB v4.2.1 (GRCh37), evaluated only where targets and high-confidence regions overlap (1,519,498 bases)
+
+## Pipeline
+fastp (adapter trimming), BWA-MEM, GATK MarkDuplicates, GATK HaplotypeCaller (targets +/- 100 bp, mapping quality 30 or more), rtg vcfeval
+
+## Results
+| Analysis | Precision | Sensitivity | F-measure | False positives |
+|---|---|---|---|---|
+| Reads aligned to chr20 only | 0.166 | 0.878 | 0.279 | 5,637 |
+| Reads pre-filtered to chr20 | **0.966** | 0.885 | **0.924** | 40 |
+
+Target coverage after duplicate marking in the first alignment: mean 37.6x, 82.5% of bases at 10x or more, 63.2% at 20x or more.
+
+## What went wrong first, and the fix
+Aligning all exome reads to a chr20-only reference forced reads from other chromosomes
+(paralogs, pseudogenes) onto chr20. The false positives showed this: about twice the depth
+of true variants (76 vs 35) and 97% heterozygous. About 13% of reads mapped to chr20, against
+roughly 2.5% expected. I kept only reads that GIAB's whole-genome alignment places on chr20
+(MAPQ 20 or more), realigned them, and precision rose from 16.6% to 96.6%.
+
+## Limitations
+- One lane and one chromosome; results may not hold genome-wide
+- Read selection used GIAB's whole-genome alignment of the same reads, so it is a shortcut, not an independent step
+- No base quality recalibration or variant quality score recalibration
+- Evaluated in high-confidence regions only; harder regions would score lower
